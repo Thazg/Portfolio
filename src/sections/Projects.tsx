@@ -17,7 +17,7 @@ export default function Projects() {
       <Reveal>
         <div className="mb-8 text-left">
           <h2 className="text-2xl md:text-3xl font-bold font-heading mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent w-fit">
-            Featured Projects
+            Selected Projects
           </h2>
           <div className="w-20 h-1.5 bg-primary rounded-full" />
         </div>
@@ -51,6 +51,9 @@ export default function Projects() {
                       </Badge>
                     )}
                   </div>
+                  {project.ownership && (
+                    <p className="text-sm font-medium text-primary">{project.ownership}</p>
+                  )}
                 </CardHeader>
 
                 <CardContent className="flex flex-grow flex-col gap-5">
@@ -59,7 +62,7 @@ export default function Projects() {
                   </p>
 
                   {project.metrics && (
-                    <dl className="grid grid-cols-3 gap-x-3 gap-y-4 rounded-lg bg-background/55 p-3.5">
+                    <dl className={`grid gap-x-3 gap-y-4 rounded-md bg-background/55 p-3.5 ${project.metrics.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                       {project.metrics.map((metric) => (
                         <div key={metric.label} className="flex min-w-0 flex-col">
                           <dt className="order-2 mt-1 text-[13px] font-semibold text-foreground/90">
@@ -86,7 +89,7 @@ export default function Projects() {
                   </ul>
 
                   {project.note && (
-                    <p className="text-xs leading-relaxed text-muted-foreground">
+                    <p className="text-[13px] leading-relaxed text-muted-foreground">
                       {project.note}
                     </p>
                   )}
@@ -107,14 +110,14 @@ export default function Projects() {
                     }`}
                   >
                     {project.github && (
-                      <Button variant="outline" size="lg" className="min-w-0 w-full rounded-lg" asChild>
+                      <Button variant="outline" size="lg" className="min-w-0 w-full rounded-md" asChild>
                         <a href={project.github} target="_blank" rel="noreferrer">
                           <FaGithub className="w-4 h-4 mr-2" /> Source Code
                         </a>
                       </Button>
                     )}
                     {project.demo && (
-                      <Button size="lg" className="min-w-0 w-full rounded-lg bg-foreground text-background hover:bg-foreground/90" asChild>
+                      <Button size="lg" className="min-w-0 w-full rounded-md bg-foreground text-background hover:bg-foreground/90" asChild>
                         <a href={project.demo} target="_blank" rel="noreferrer">
                           <ExternalLink className="mr-2 h-4 w-4" />
                           {project.demoLabel ?? "Live Demo"}
