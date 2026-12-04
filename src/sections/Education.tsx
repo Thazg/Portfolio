@@ -3,6 +3,7 @@
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/animations/Reveal";
 import { GraduationCap } from "lucide-react";
+import Honors from "@/sections/Honors";
 
 export default function Education() {
   return (
@@ -35,29 +36,36 @@ export default function Education() {
                 <div className="mt-2 h-6 w-6 rounded-full border-[3px] border-accent bg-card md:hidden" />
               </div>
               
-              <div className="rounded-2xl border border-border/50 bg-card/40 p-5 shadow-lg backdrop-blur-md transition-colors hover:border-accent/50">
-                <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-3">
-                  <div>
+              <div className="min-w-0 rounded-lg border border-border/50 bg-card/40 p-5 shadow-lg backdrop-blur-md transition-colors hover:border-accent/50">
+                <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+                  <div className="min-w-0">
                     <h3 className="text-lg font-bold font-heading text-foreground">
                       {edu.degree}
                     </h3>
                     <p className="text-accent font-medium text-base mt-1">{edu.university}</p>
                   </div>
-                  <div className="flex flex-col items-start gap-2 md:min-w-36 md:items-center">
-                    <span className="text-sm font-medium text-muted-foreground px-3 py-1.5 rounded-full bg-secondary w-fit">
+                  <div className="flex flex-col items-start gap-2 lg:min-w-56 lg:items-center">
+                    <span className="text-sm font-medium text-muted-foreground px-3 py-1.5 rounded-md bg-secondary w-fit">
                       {edu.duration}
                     </span>
-                    <span className="text-sm font-medium text-foreground md:text-center">
-                      GPA: {edu.gpa}
+                    <span className="flex flex-wrap gap-x-1 text-sm font-medium text-foreground lg:justify-center">
+                      <span className="whitespace-nowrap">GPA: {edu.gpa}</span>
+                      <span className="whitespace-nowrap text-muted-foreground">({edu.gpaTenPoint})</span>
                     </span>
                   </div>
                 </div>
-                
+                <ul className="mt-4 list-[circle] space-y-1 pl-5 text-base leading-relaxed text-muted-foreground">
+                  <li>
+                    <strong className="font-bold text-foreground">Relevant Coursework:</strong>{" "}
+                    {edu.coursework.join(", ")}.
+                  </li>
+                </ul>
               </div>
             </StaggerItem>
           ))}
         </StaggerChildren>
       </div>
+      <Honors />
     </section>
   );
 }

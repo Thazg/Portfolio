@@ -1,36 +1,31 @@
 import type { Metadata } from "next";
-import { Nunito, Space_Grotesk } from "next/font/google";
+import { Lato } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const nunito = Nunito({
-  variable: "--font-sans",
-  weight: "variable",
-  subsets: ["latin", "vietnamese"],
+const lato = Lato({
+  variable: "--font-lato",
+  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nguyentamthang.vercel.app"),
-  title: "Nguyen Tam Thang | AI Systems Developer",
-  description: "Computer Science student at HCMUT building full-stack AI systems, including retrieval-augmented generation, streaming APIs, evaluation pipelines, and responsive web products.",
+  title: "Nguyen Tam Thang | AI Research & Engineering",
+  description: "Computer Science student at HCMUT researching Hallucination in Vision–Language Models and independently building RAG and recommendation systems.",
   applicationName: "Nguyen Tam Thang Portfolio",
   authors: [{ name: "Nguyen Tam Thang" }],
   creator: "Nguyen Tam Thang",
   publisher: "Nguyen Tam Thang",
-  keywords: ["AI Systems Developer", "RAG", "FastAPI", "React", "Next.js", "Computer Science", "HCMUT", "Nguyen Tam Thang"],
+  keywords: ["Vision–Language Models", "VLM Hallucination", "Contrastive Decoding", "AI Engineering", "RAG", "Recommendation Systems", "Computer Science", "HCMUT", "Nguyen Tam Thang"],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Nguyen Tam Thang | AI Systems Developer",
-    description: "Full-stack AI systems, retrieval engineering, evaluation, and production-minded software development.",
+    title: "Nguyen Tam Thang | AI Research & Engineering",
+    description: "Researching Hallucination in Vision–Language Models and building RAG and recommendation systems.",
     type: "website",
     url: "/",
     siteName: "Nguyen Tam Thang Portfolio",
@@ -45,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nguyen Tam Thang | AI Systems Developer",
-    description: "Full-stack AI systems, retrieval engineering, evaluation, and production-minded software development.",
+    title: "Nguyen Tam Thang | AI Research & Engineering",
+    description: "Researching Hallucination in Vision–Language Models and building RAG and recommendation systems.",
     images: ["/portfolio.png"],
   },
 };
@@ -57,9 +52,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { document.documentElement.classList.toggle("dark", localStorage.getItem("portfolio-theme") === "dark"); } catch {}`,
+          }}
+        />
+      </head>
       <body
-        className={`${nunito.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/30 selection:text-primary-foreground min-h-screen flex flex-col`}
+        className={`${lato.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-foreground min-h-screen flex flex-col`}
       >
         <Navbar />
         <main className="flex-1 w-full flex flex-col items-center">
