@@ -21,6 +21,7 @@ export type PortfolioProject = {
   demoLabel?: string;
   note?: string;
   metrics?: { value: string; label: string; context: string }[];
+  metricsSource?: "portfolio";
 };
 
 export const PORTFOLIO_DATA = {
@@ -171,21 +172,18 @@ export const PORTFOLIO_DATA = {
     },
     {
       title: "Personal Portfolio",
-      metrics: [
-        { value: "4", label: "Projects", context: "Featured engineering work" },
-        { value: "6", label: "Sections", context: "About, research, selected projects, education, certificates, skills" },
-        { value: "3", label: "Viewports checked", context: "390, 768 and 1440 px" },
-      ],
+      ownership: "Personal Project",
+      metricsSource: "portfolio",
       description:
-        "A responsive portfolio built to present engineering work clearly, with accessible navigation, purposeful motion, optimized media, and direct email and phone contact links.",
-      image: "/portfolio-preview-white.webp",
-      imageAlt: "Current portfolio introduction with the formal white-background portrait",
+        "A personal website presenting my AI engineering projects, VLM research, and academic background with links to source code, demos, and my CV.",
+      image: "/portfolio-preview-current.jpg",
+      imageAlt: "Portfolio introduction in light mode with Lato typography, project-first navigation, and a portrait of Nguyen Tam Thang",
       imageClassName: "object-contain",
       tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion"],
       highlights: [
-        "Responsive single-page information architecture",
-        "Keyboard focus states and reduced-motion support",
-        "Direct email and phone links in the navigation",
+        "Responsive Lato layout with light and dark themes that remember the selected mode.",
+        "Project, research, and education content maintained in a shared data module.",
+        "Responsive navigation with direct email, phone, and CV links.",
       ],
       github: "https://github.com/Thazg/Portfolio",
       demo: "https://nguyentamthang.vercel.app/",
@@ -213,7 +211,8 @@ export const PORTFOLIO_DATA = {
   honors: [
     {
       duration: "2025 – 2026",
-      title: "Academic Excellence Scholarship (2 Semesters)",
+      title: "Academic Excellence Scholarship",
+      semesters: 2,
       institution: "Ho Chi Minh City University of Technology (HCMUT) – VNU-HCM",
       badge: "Merit Scholarship",
       scholarship: true,

@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     siteName: "Nguyen Tam Thang Portfolio",
     images: [
       {
-        url: "/portfolio.png",
-        width: 1250,
-        height: 712,
+        url: "/portfolio-preview-current.jpg",
+        width: 1440,
+        height: 590,
         alt: "Nguyen Tam Thang portfolio home page",
       },
     ],
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nguyen Tam Thang | AI Research & Engineering",
     description: "Researching Hallucination in Vision–Language Models and building RAG and recommendation systems.",
-    images: ["/portfolio.png"],
+    images: ["/portfolio-preview-current.jpg"],
   },
 };
 

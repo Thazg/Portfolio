@@ -6,9 +6,10 @@ A personal portfolio presenting research on Hallucination in Vision–Language M
 
 ## Content and design
 
-- About, Research, Selected Projects, Education with Awards, Certificates, and Technical Skills.
+- About, Selected Projects, Research, Education with Awards, Certificates, and Technical Skills, in that order.
+- Compact blue Education and lavender Awards bands, with icons inside and the original heading typography.
 - Lato typography, compact 8px card corners, and a responsive layout.
-- Light mode by default, with a persistent light/dark toggle.
+- Light mode by default, with a persistent light/dark toggle and a 0.7-second diagonal curtain transition. Reduced-motion preferences and unsupported browsers switch immediately.
 - Direct email and telephone links in the navigation, plus the current downloadable CV.
 - Project results shown with their baselines, evaluation scope, and limitations.
 
@@ -22,7 +23,9 @@ The site uses Next.js App Router, React, TypeScript, Tailwind CSS, Framer Motion
 | E-commerce Recommendation System | Temporal evaluation, candidate retrieval, learned ranking, and model artifacts | [GitHub](https://github.com/Thazg/ecommerce-recsys) / [Interactive demo](https://shoprecome.vercel.app/) |
 | Nova RAG Workspace | Account-scoped document search, streaming, and source references | [GitHub](https://github.com/Thazg/NovaRAGChatBot) / [Live demo](https://novachatbot.vercel.app/) |
 
-The fourth project card presents this portfolio. Project cover illustrations are concept artwork; linked demos show the interfaces. The shopping demo uses a browser recommendation policy, while full-model inference runs locally. KIP and Nova metrics measure offline retrieval, not answer factuality. Each project repository owns its evaluation and reproduction instructions.
+The fourth project card presents this portfolio using an actual interface screenshot, feature descriptions, and scope counts. Its project count comes from the visible projects, and its section count comes from the same section registry that renders the page. The theme count describes the implemented light/dark modes. The other project covers are concept artwork; linked demos show their interfaces. The shopping demo uses a browser recommendation policy, while full-model inference runs locally. KIP and Nova metrics measure offline retrieval, not answer factuality. Each project repository owns its evaluation and reproduction instructions.
+
+When changing the introduction or navigation, refresh `public/portfolio-preview-current.jpg` from the running light-mode interface and review the Personal Portfolio card copy alongside the implementation. The same capture is used for the social preview.
 
 ## Run locally
 
@@ -58,6 +61,7 @@ Manual release checks cover responsive layouts at 390, 768, and 1440px; navigati
 | --- | --- |
 | [`src/data/portfolio.ts`](src/data/portfolio.ts) | Biography, research, projects, education, skills, and links |
 | [`src/app/page.tsx`](src/app/page.tsx) | Page section order |
+| [`src/data/sections.ts`](src/data/sections.ts) | Shared page section order and portfolio section count |
 | [`src/app/layout.tsx`](src/app/layout.tsx) | Fonts, theme initialization, metadata, and shared layout |
 | [`src/app/globals.css`](src/app/globals.css) | Light/dark tokens, typography, and corner sizes |
 | [`src/components/layout/`](src/components/layout/) | Navigation, theme toggle, and footer |
