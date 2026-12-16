@@ -14,48 +14,38 @@ export default function Honors() {
         <div className="h-1.5 w-20 rounded-full bg-primary" />
       </div>
 
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="absolute inset-y-0 left-3 w-0.5 -translate-x-1/2 bg-border/50 md:left-[3.75rem]"
-        />
-        <StaggerChildren className="space-y-12">
-          {PORTFOLIO_DATA.honors.map((honor) => (
-            <StaggerItem
-              key={honor.title}
-              className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-4 md:grid-cols-[3rem_minmax(0,1fr)] md:gap-12"
-            >
-              <div aria-hidden="true" className="relative z-10 flex justify-center">
-                <div className="hidden h-11 w-12 items-center justify-center rounded-full border-[3px] border-accent bg-card text-accent shadow-[0_0_20px_rgba(139,92,246,0.3)] md:flex">
-                  <Award className="h-5 w-5" />
-                </div>
-                <div className="mt-2 h-6 w-6 rounded-full border-[3px] border-accent bg-card md:hidden" />
+      <StaggerChildren className="space-y-4">
+        {PORTFOLIO_DATA.honors.map((honor) => (
+          <StaggerItem key={honor.title}>
+            <article className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-lg bg-accent/[0.07] p-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:p-6 dark:bg-accent/10">
+              <div aria-hidden="true" className="row-span-2 flex items-start justify-center border-r border-accent/20 pr-3 pt-1 text-accent sm:row-span-1 sm:items-center sm:pr-6 sm:pt-0">
+                <Award className="h-7 w-7 shrink-0 sm:h-9 sm:w-9" strokeWidth={1.75} />
               </div>
 
-              <div className="min-w-0 rounded-lg border border-border/50 bg-card/40 p-5 shadow-lg backdrop-blur-md transition-colors hover:border-accent/50">
-                <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                  <div className="min-w-0">
-                    <h4 className="font-heading text-lg font-bold text-foreground">
-                      {honor.title}
-                    </h4>
-                    <p className="mt-1 text-base font-medium text-accent">
-                      {honor.institution}
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-start gap-2 lg:min-w-56 lg:items-center">
-                    <span className="w-fit rounded-md bg-secondary px-3 py-1.5 text-sm font-medium text-muted-foreground">
-                      {honor.duration}
-                    </span>
-                    <span className="text-sm font-medium text-foreground lg:text-center">
-                      {honor.badge}
-                    </span>
-                  </div>
-                </div>
+              <div className="min-w-0">
+                <h4 className="font-heading text-lg font-bold text-foreground">
+                  {honor.title}
+                </h4>
+                <p className="mt-1 text-base leading-6 text-muted-foreground">
+                  {honor.institution}
+                </p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{honor.badge}</p>
               </div>
-            </StaggerItem>
-          ))}
-        </StaggerChildren>
-      </div>
+
+              <dl className="col-start-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 sm:col-start-3 sm:row-start-1 sm:block sm:text-right">
+                <div>
+                  <dt className="sr-only">Award period</dt>
+                  <dd className="text-sm leading-6 text-muted-foreground">{honor.duration}</dd>
+                </div>
+                <div className="flex items-baseline gap-2 text-accent sm:mt-1 sm:flex-col sm:items-center sm:gap-0">
+                  <dt className="order-2 text-sm font-bold">Semesters</dt>
+                  <dd className="order-1 font-heading text-3xl font-bold leading-none sm:text-4xl">{honor.semesters}</dd>
+                </div>
+              </dl>
+            </article>
+          </StaggerItem>
+        ))}
+      </StaggerChildren>
     </div>
   );
 }

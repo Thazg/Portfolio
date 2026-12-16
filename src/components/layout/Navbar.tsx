@@ -12,8 +12,8 @@ import ThemeToggle from "@/components/layout/ThemeToggle";
 
 const NAV_LINKS = [
   { name: "About", href: "#about" },
-  { name: "Research", href: "#research" },
   { name: "Projects", href: "#projects" },
+  { name: "Research", href: "#research" },
   { name: "Education", href: "#education" },
   { name: "Skills", href: "#skills" },
 ];

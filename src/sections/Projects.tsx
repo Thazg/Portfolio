@@ -1,6 +1,7 @@
 "use client";
 
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { PORTFOLIO_SECTIONS } from "@/data/sections";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/animations/Reveal";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +27,13 @@ export default function Projects() {
       <StaggerChildren className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {visibleProjects.map((project) => {
           const hasLinks = Boolean(project.github || project.demo);
+          const metrics = project.metricsSource === "portfolio"
+            ? [
+                { value: String(visibleProjects.length), label: "Projects", context: "Featured on this site" },
+                { value: String(PORTFOLIO_SECTIONS.length), label: "Sections", context: "About through Skills" },
+                { value: "2", label: "Themes", context: "Light & dark modes" },
+              ]
+            : project.metrics;
 
           return (
             <StaggerItem key={project.title} className="group flex min-w-0">
@@ -61,9 +69,9 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                  {project.metrics && (
-                    <dl className={`grid gap-x-3 gap-y-4 rounded-md bg-background/55 p-3.5 ${project.metrics.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
-                      {project.metrics.map((metric) => (
+                  {metrics && (
+                    <dl className={`grid gap-x-3 gap-y-4 rounded-md bg-background/55 p-3.5 ${metrics.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+                      {metrics.map((metric) => (
                         <div key={metric.label} className="flex min-w-0 flex-col">
                           <dt className="order-2 mt-1 text-[13px] font-semibold text-foreground/90">
                             {metric.label}
